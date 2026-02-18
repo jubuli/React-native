@@ -1,24 +1,36 @@
-/**
- * Below are the colors that are used in the app. The colors are defined in the light and dark mode.
- * There are many other ways to style your app. For example, [Nativewind](https://www.nativewind.dev/), [Tamagui](https://tamagui.dev/), [unistyles](https://reactnativeunistyles.vercel.app), etc.
- */
+
 
 import { Platform } from 'react-native';
 
 const tintColorLight = '#0a7ea4';
 const tintColorDark = '#fff';
 
+export const Palette = {
+  weatherBlue: '#007AFF',
+  backgroundLight: '#F8F9FA',
+  backgroundCard: '#FFF',
+  backgroundIcon: '#EFF6FF',
+  textPrimary: '#111',
+  textSecondary: '#666',
+  textMuted: '#999',
+  border: '#D1D5DB',
+  onboardingBackground: '#E0F2FE',
+  primaryButton: '#0062FF',
+  textTitle: '#1A1A1A',
+  inactiveControl: '#D1D1D1',
+};
+
 export const Colors = {
   light: {
-    text: '#11181C',
-    background: '#fff',
+    text: Palette.textPrimary,
+    background: Palette.backgroundLight,
     tint: tintColorLight,
     icon: '#687076',
     tabIconDefault: '#687076',
     tabIconSelected: tintColorLight,
   },
   dark: {
-    text: '#ECEDEE',
+    text: Palette.textSecondary, 
     background: '#151718',
     tint: tintColorDark,
     icon: '#9BA1A6',

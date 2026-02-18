@@ -1,98 +1,166 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
+import React from 'react';
+import { StyleSheet, View, ScrollView, Image, Dimensions } from 'react-native';
+import { ThemedText, ThemedView } from '@/components/ui';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { Stack } from 'expo-router';
 
-import { HelloWave } from '@/components/hello-wave';
-import ParallaxScrollView from '@/components/parallax-scroll-view';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Link } from 'expo-router';
+// Components
+import {
+    Header,
+    WeatherCard,
+    PromoBanner,
+    ActionGrid,
+    ManualSection,
+    RateUsBanner
+} from '@/components/home';
 
-export default function HomeScreen() {
-  return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
-      headerImage={
-        <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
-        />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
-        <HelloWave />
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12',
-            })}
-          </ThemedText>{' '}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <Link href="/modal">
-          <Link.Trigger>
-            <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-          </Link.Trigger>
-          <Link.Preview />
-          <Link.Menu>
-            <Link.MenuAction title="Action" icon="cube" onPress={() => alert('Action pressed')} />
-            <Link.MenuAction
-              title="Share"
-              icon="square.and.arrow.up"
-              onPress={() => alert('Share pressed')}
-            />
-            <Link.Menu title="More" icon="ellipsis">
-              <Link.MenuAction
-                title="Delete"
-                icon="trash"
-                destructive
-                onPress={() => alert('Delete pressed')}
-              />
-            </Link.Menu>
-          </Link.Menu>
-        </Link>
+const { width } = Dimensions.get('window');
 
-        <ThemedText>
-          {`Tap the Explore tab to learn more about what's included in this starter app.`}
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
-        </ThemedText>
-      </ThemedView>
-    </ParallaxScrollView>
-  );
+export default function Dashboard() {
+    return (
+        <View style={styles.container}>
+            <Stack.Screen options={{ headerShown: false }} />
+            <ScrollView
+                contentContainerStyle={styles.scrollContent}
+                showsVerticalScrollIndicator={false}
+                bounces={false}
+            >
+                <Header />
+
+                {/* Weather Card overlaps the Header */}
+                <View style={styles.weatherWrapper}>
+                    <WeatherCard />
+                </View>
+
+                {/* Horizontal Banners Section */}
+                <ScrollView
+                    horizontal
+                    showsHorizontalScrollIndicator={false}
+                    snapToInterval={width - 20} // card width + gap
+                    decelerationRate="fast"
+                    contentContainerStyle={{ paddingHorizontal: 16, gap: 12 }}
+                    style={{ marginVertical: 12 }}
+                >
+                    <View style={{ width: width - 32 }}>
+                        <Image
+                            source={require('@/assets/images/Complete Profile Card.png')}
+                            style={{
+                                width: '100%',
+                                height: 110,
+                                borderRadius: 16
+                            }}
+                            resizeMode="stretch"
+                        />
+                    </View>
+                    <View style={{ width: width - 32 }}>
+                        <Image
+                            source={require('@/assets/images/Complete Profile Card (1).png')}
+                            style={{
+                                width: '100%',
+                                height: 110,
+                                borderRadius: 16
+                            }}
+                            resizeMode="stretch"
+                        />
+                    </View>
+                </ScrollView>
+
+                {/* Grid Menu */}
+                <ActionGrid />
+
+                {/* Culture Manual */}
+                <ManualSection title="Culture Manual" />
+
+                {/* Complete Profile Banner Slider */}
+                <ScrollView
+                    horizontal
+                    showsHorizontalScrollIndicator={false}
+                    snapToInterval={width - 20}
+                    decelerationRate="fast"
+                    contentContainerStyle={{ paddingHorizontal: 16, gap: 12 }}
+                    style={{ marginVertical: 12 }}
+                >
+                    <View style={{ width: width - 32 }}>
+                        <Image
+                            source={require('@/assets/images/Complete Profile Card.png')}
+                            style={{
+                                width: '100%',
+                                height: 110,
+                                borderRadius: 16
+                            }}
+                            resizeMode="stretch"
+                        />
+                    </View>
+                    <View style={{ width: width - 32 }}>
+                        <Image
+                            source={require('@/assets/images/Complete Profile Card (1).png')}
+                            style={{
+                                width: '100%',
+                                height: 110,
+                                borderRadius: 16
+                            }}
+                            resizeMode="stretch"
+                        />
+                    </View>
+                </ScrollView>
+
+                {/* Crop Diseases */}
+                <ManualSection title="Crop Diseases" />
+
+                {/* Rate Us */}
+                <RateUsBanner />
+
+                {/* Footer Illustration */}
+                <View style={styles.footerContainer}>
+
+                    <Image
+                        source={require('@/assets/images/Group 13.png')}
+                        style={styles.footerImage}
+                        resizeMode="contain"
+                    />
+                </View>
+
+                <View style={{ height: 80 }} />
+            </ScrollView>
+        </View>
+    );
 }
 
 const styles = StyleSheet.create({
-  titleContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-  },
-  stepContainer: {
-    gap: 8,
-    marginBottom: 8,
-  },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: 'absolute',
-  },
+    container: {
+        flex: 1,
+        backgroundColor: '#fff',
+    },
+    scrollContent: {
+        paddingBottom: 20,
+    },
+    weatherWrapper: {
+        marginTop: -78, // Moved slightly higher
+        marginHorizontal: 16,
+        zIndex: 10,
+    },
+    footerContainer: {
+        marginTop: 20,
+        alignItems: 'center',
+        width: width,
+        height: 150, // Adjust as needed
+    },
+    footerText: {
+        color: '#5D9CEC',
+        fontSize: 14,
+        fontWeight: '600',
+        marginTop: 40, // Position text within the wave graphic
+        textAlign: 'center',
+    },
+    footerImage: {
+
+        width: 360,
+        height: 359.59814453125,
+
+        opacity: 1,
+
+        position: 'absolute',
+        bottom: 0,
+        zIndex: -1,
+    },
 });
